@@ -251,8 +251,7 @@ struct StudioChannelFader: View {
                 .foregroundColor(.white.opacity(0.9))
 
             Text(title)
-.font(.system(size: 10, weight: .bold, design: .rounded))
-.foregroundColor(.white.opacity(0.75))
+                .font(.system(size: 10, weight: .bold, design: ..foregroundColor(.white.opacity(0.75))
 }
 }
 }
@@ -362,11 +361,12 @@ Text("FREQUENCY")
 .foregroundColor(.white.opacity(0.45))
 Spacer()
 HStack {
-ForEach(["20", "50", "100", "250", "500", "1k", "2k", "5k", "10k", "20k"], id: .self) { label in
-Text(label)
+let freqLabels = ["20", "50", "100", "250", "500", "1k", "2k", "5k", "10k", "20k"]
+ForEach(0..<10) { i in
+Text(freqLabels[i])
 .font(.system(size: 8.5, design: .monospaced))
 .foregroundColor(.white.opacity(0.5))
-if label != "20k" { Spacer() }
+if i < 9 { Spacer() }
 }
 }
 }
