@@ -64,7 +64,7 @@ public final class MicModAudioUnit: AUAudioUnit {
 
     public override func allocateRenderResources() throws {
         try super.allocateRenderResources()
-        let outFormat = _outputBusses.format
+        let outFormat = _outputBusses[0].format
         if outFormat.commonFormat != .pcmFormatFloat32 || outFormat.isInterleaved {
             throw NSError(domain: NSOSStatusErrorDomain, code: Int(kAudioUnitErr_FormatNotSupported))
         }
@@ -240,7 +240,7 @@ applyFactoryPreset(number: preset.number)
 }
 private func applyFactoryPreset(number: Int) {
 guard let tree = parameterTree else { return }
-func updateParam( addr: MicModParamAddress, _ val: Float) {
+func updateParam(_ addr: MicModParamAddress, _ val: Float) {
 tree.parameter(withAddress: addr.rawValue)?.setValue(val, originator: nil)
 }
 updateParam(.preserveBass, 0)
