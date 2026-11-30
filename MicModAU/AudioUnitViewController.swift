@@ -226,10 +226,11 @@ struct MicModRootView: View {
                     HStack(spacing: 12) {
                         VectorMicGraphic(category: modCats.indices.contains(modeledMic) ? modCats[modeledMic] : "Tube")
 
-                        VStack(spacing: 6) {
-                            segmentedRow(title: "Low-Cut", labels: ["Flat", "40", "80", "100", "160"], selection: modeledLowCut) { idx in
-                                modeledLowCut = idx; setParam(.modeledLowCut, Float(idx))
-patternRow(
+                        VStack(spacing: segmentedRow(title: "Low-Cut", labels: ["Flat", "40", "80", "100", "160"], selection: modeledLowCut) { idx in
+    modeledLowCut = idx; setParam(.modeledLowCut, Float(idx))
+}
+
+patternRow(  
 selection: modeledPattern,
 mask: audioUnit.kernelAdapter.allowedPatternsMask(forModeledMic: modeledMic)
 ) { idx in
