@@ -223,26 +223,24 @@ struct MicModRootView: View {
                         Button(">") { stepModeledMic(1) }.buttonStyle(RackPillButton(active: false))
                     }
 
-                    HStack(spacing: 12) {
-                        VectorMicGraphic(category: modCats.indices.contains(modeledMic) ? modCats[modeledMic] : "Tube")
+              HStack(spacing: 12) {
+    VectorMicGraphic(category: modCats.indices.contains(modeledMic) ? modCats[modeledMic] : "Tube")
 
-                        VStack(spacing: segmentedRow(title: "Low-Cut", labels: ["Flat", "40", "80", "100", "160"], selection: modeledLowCut) { idx in
-    modeledLowCut = idx; setParam(.modeledLowCut, Float(idx))
-}
+    VStack(spacing: 6) {
+        segmentedRow(title: "Low-Cut", labels: ["Flat", "40", "80", "100", "160"], selection: modeledLowCut) { idx in
+            modeledLowCut = idx
+            setParam(.modeledLowCut, Float(idx))
+        }
 
-patternRow(  
-selection: modeledPattern,
-mask: audioUnit.kernelAdapter.allowedPatternsMask(forModeledMic: modeledMic)
-) { idx in
-modeledPattern = idx; setParam(.modeledPattern, Float(idx))
-}
-}
-}
-StudioRotaryKnob(
-title: "PROXIMITY",
-value: makeBinding(.modeledProximity, $modeledProximity),
-range: 1...36, defaultValue: 4.0, unit: "in",
-accentColor: .orange
+        patternRow(
+            selection: modeledPattern,
+            mask: audioUnit.kernelAdapter.allowedPatternsMask(forModeledMic: modeledMic)
+        ) { idx in
+            modeledPattern = idx
+            setParam(.modeledPattern, Float(idx))
+        }
+    }
+}      
 )
 }
 .padding(10)
