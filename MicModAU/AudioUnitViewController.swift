@@ -228,7 +228,7 @@ struct MicModRootView: View {
 
                         VStack(spacing: 6) {
                             segmentedRow(title: "Low-Cut", labels: ["Flat", "40", "80", "100", "160"], selection: modeledLowCut) { idx in
-                                modeledLowCut = idx; setParam(.modeledLowCut, Float(}
+                                modeledLowCut = idx; setParam(.modeledLowCut, Float(idx))
 patternRow(
 selection: modeledPattern,
 mask: audioUnit.kernelAdapter.allowedPatternsMask(forModeledMic: modeledMic)
