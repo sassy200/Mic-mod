@@ -84,7 +84,7 @@
     return ^AUAudioUnitStatus(
         AudioUnitRenderActionFlags *actionFlags,
         const AudioTimeStamp *timestamp,
-        AVAudioFrameCount frameCount,
+        AUAudioFrameCount frameCount,
         NSInteger outputBusNumber,
         AudioBufferList *outputData,
         const AURenderEvent *realtimeEventListHead,
