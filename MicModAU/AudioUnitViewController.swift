@@ -1,4 +1,3 @@
-```swift
 import CoreAudioKit
 import SwiftUI
 
