@@ -1,0 +1,45 @@
+name: Build MicMod iPad AUv3 IPA
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build Release App & Embedded AUv3
+        run: |
+          xcodebuild \
+            -project MicMod.xcodeproj \
+            -scheme MicModApp \
+            -configuration Release \
+            -sdk iphoneos \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            CONFIGURATION_BUILD_DIR=$PWD/build/Release-iphoneos \
+            build
+
+      - name: Verify AUv3 Extension & Package IPA
+        run: |
+          test -d "build/Release-iphoneos/MicModApp.app/PlugIns/MicModAU.appex"
+          mkdir -p Payload
+          cp -r "build/Release-iphoneos/MicModApp.app" Payload/
+          zip -qry MicMod-iPad.ipa Payload
+
+      - name: Upload Unsigned IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MicMod-iPad-AUv3
+          path: MicMod-iPad.ipa
