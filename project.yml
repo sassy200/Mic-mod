@@ -1,0 +1,51 @@
+name: MicMod
+options:
+  bundleIdPrefix: com.studio
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "15.4"
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    TARGETED_DEVICE_FAMILY: "2"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    SWIFT_VERSION: "5.9"
+    CLANG_CXX_LANGUAGE_STANDARD: "c++17"
+    CLANG_CXX_LIBRARY: "libc++"
+    CODE_SIGN_IDENTITY: ""
+    CODE_SIGNING_REQUIRED: "NO"
+    CODE_SIGNING_ALLOWED: "NO"
+
+targets:
+  MicModApp:
+    type: application
+    platform: iOS
+    sources:
+      - path: MicModApp
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.studio.MicMod
+        INFOPLIST_FILE: MicModApp/Info.plist
+        SWIFT_OBJC_BRIDGING_HEADER: Shared/MicMod-Bridging-Header.h
+        OTHER_LDFLAGS: ["-lc++"]
+    dependencies:
+      - target: MicModAU
+        embed: true
+        codeSign: false
+
+  MicModAU:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: MicModAU
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.studio.MicMod.AU
+        INFOPLIST_FILE: MicModAU/Info.plist
+        SWIFT_OBJC_BRIDGING_HEADER: Shared/MicMod-Bridging-Header.h
+        APPLICATION_EXTENSION_API_ONLY: "YES"
+        LD_ENTRY_POINT: "_NSExtensionMain"
+        OTHER_LDFLAGS: ["-lc++"]
