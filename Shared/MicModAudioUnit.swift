@@ -59,7 +59,7 @@ public final class MicModAudioUnit: AUAudioUnit {
     public override var canProcessInPlace: Bool { true }
 
     public override var channelCapabilities: [NSNumber]? {
-        return
+        return [1, 1, 2, 2] as [NSNumber]   // mono→mono, stereo→stereo
     }
 
     public override func allocateRenderResources() throws {
